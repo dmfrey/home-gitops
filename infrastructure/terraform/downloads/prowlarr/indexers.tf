@@ -319,6 +319,12 @@ resource "prowlarr_indexer" "torrent_torrentleech" {
       sensitive_value: var.TORRENTLEECH_PASSWORD
     },
     {
+      # The account has 2FA enabled; Prowlarr can't use a rotating code, so it
+      # needs the static "Alt 2FA Token" from the TorrentLeech site profile.
+      name: "alt2fatoken"
+      sensitive_value: var.TORRENTLEECH_ALT2FATOKEN
+    },
+    {
       # Tracker rule: stick to freeleech. Downloads of freeleech torrents
       # don't count against the download total, so ratio isn't hurt.
       name: "freeleech"
