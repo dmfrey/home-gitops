@@ -72,3 +72,8 @@ import {
   to = prowlarr_download_client_nzbget.nzbget
   id = "3"
 }
+
+import {
+  to = prowlarr_indexer.torrent_torrentleech
+  id = "29"
+}
