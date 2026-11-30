@@ -17,6 +17,10 @@ spec:
 
     config:
       repo: github://dmfrey/home-gitops
+      # Render from kubernetes/ only, like the Flate CI workflow (--path ./kubernetes).
+      # The repo root also holds archive/, whose retired apps duplicate live
+      # resource names (e.g. two soularr) and trip flate 0.8's collision check.
+      clusterPath: kubernetes
       statusChecks: true
       prComments: true
       publicUrl: https://konflate.dmfrey.com
