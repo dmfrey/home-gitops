@@ -1,6 +1,7 @@
 resource "radarr_download_client_qbittorrent" "qbittorrent" {
   name                       = "qBittorrent"
   enable                     = true
+  priority                   = 1
   host                       = "qbittorrent.download.svc.cluster.local"
   port                       = 80
   movie_category             = "movie"

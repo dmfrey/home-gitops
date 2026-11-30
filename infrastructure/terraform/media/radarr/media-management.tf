@@ -18,6 +18,8 @@ resource "radarr_media_management" "settings" {
   recycle_bin_cleanup_days                    = 7
   recycle_bin                                 = "/media/movies/.trash"
   rescan_after_refresh                        = "always"
+  use_script_import                           = false
+  script_import_path                          = ""
 }
 
 resource "radarr_naming" "naming" {
