@@ -1,0 +1,39 @@
+---
+# yaml-language-server: $schema=https://k8s-schemas.home-operations.com/generators.external-secrets.io/password_v1alpha1.json
+# Recyclarr v9's server refuses to start without RECYCLARR_API_KEY (>= 32
+# chars). Nothing outside the pod uses it (no Service/route), so it's
+# generated once in the cluster rather than stored in 1Password.
+# refreshPolicy CreatedOnce below keeps the first value; losing the secret
+# just yields a new key and a pod restart.
+apiVersion: generators.external-secrets.io/v1alpha1
+kind: Password
+metadata:
+  name: recyclarr-api-key
+spec:
+  length: 64
+  digits: 10
+  symbols: 0
+  noUpper: false
+  allowRepeat: true
+---
+# yaml-language-server: $schema=https://k8s-schemas.home-operations.com/external-secrets.io/externalsecret_v1.json
+apiVersion: external-secrets.io/v1
+kind: ExternalSecret
+metadata:
+  name: recyclarr-api-key
+spec:
+  refreshPolicy: CreatedOnce
+  target:
+    name: recyclarr-api-key
+    # Orphan: pruning the ExternalSecret must not delete the generated key.
+    creationPolicy: Orphan
+    template:
+      engineVersion: v2
+      data:
+        RECYCLARR_API_KEY: "{{ .password }}"
+  dataFrom:
+    - sourceRef:
+        generatorRef:
+          apiVersion: generators.external-secrets.io/v1alpha1
+          kind: Password
+          name: recyclarr-api-key
