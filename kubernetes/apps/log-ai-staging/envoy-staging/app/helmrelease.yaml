@@ -465,7 +465,7 @@ spec:
               # Previous (v2.1.0): v2.1.0@sha256:69955dcfcfbc667a678c5a5c446fc652176638f6659b3eff3b7f97a2340c3dd5.
               # home-gitops#6332: v2.2.1 frontend (phone layout).
               # Previous (v2.2.0): v2.2.0@sha256:778331528e44f140c8a13207134ee73863fe4505796c4072f4b64fca4bc1a72b.
-              tag: v2.2.1@sha256:ec7c86692c3a376610d45ba1d5b98d7b215f8153c5ee4e664af66a95430a546d
+              tag: v2.3.0@sha256:2664b244b7855d433eb04c0b4942bdf3d60aa9770c893f1517ff8eebd9749816
             # Explicit port: the frontend has no app-template Service (its
             # Service is the standalone service-frontend.yaml), and a probe
             # with custom: false derives its port from the chart's service,
