@@ -164,7 +164,7 @@ spec:
               # home-gitops#6332: v2.2.1 (connection timeouts envoy#545, phone layout envoy#541/#549, get_changes envoy#543). No new changesets.
               # Built-in DB socketTimeout 300 s / connectTimeout 10 s / keepalive / Hikari leak detection 5 min: do NOT override them via a JDBC URL parameter.
               # Previous (v2.2.0): v2.2.0@sha256:8568cbf6f55809bd306b3c35dcf0831107ae8081f35e1e6b87526c982ca454f6.
-              tag: v2.2.1@sha256:7b31dccca7dde55ebf5b6e2032ac531fb60343ab6f0126258e4b9634ba022929
+              tag: v2.3.0@sha256:92d8822609964b6986c8535525fa82cd88af98b34df001ed1a0386b17697cb5e
             # Authentik client id/secret for the "envoy" application, from the
             # 1Password item project-envoy (see externalsecret.yaml).
             envFrom:
