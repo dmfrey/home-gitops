@@ -28,6 +28,9 @@ spec:
               TZ: America/New_York
               PUID: 1000
               PGID: 100
+              # wizarr 2026.12 rate-limits per client IP; behind envoy-external this
+              # needs the forwarded headers or all visitors share one bucket.
+              TRUST_PROXY_HEADERS: "true"
 
             resources:
               requests:
