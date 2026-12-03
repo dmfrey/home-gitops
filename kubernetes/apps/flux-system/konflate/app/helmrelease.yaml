@@ -59,5 +59,8 @@ spec:
     resources:
       requests:
         cpu: 50m
+        memory: 256Mi
+      # Idles at ~170Mi but 4 concurrent flate renders of a PR that touches a shared
+      # component (e.g. components/common) peaked at ~1020Mi and OOMKilled it (2026-12-03).
       limits:
-        memory: 1Gi
+        memory: 2Gi
