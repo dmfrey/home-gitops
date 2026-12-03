@@ -59,7 +59,7 @@ postinstall = "lefthook install"
 # same silent-drift risk class as the flux2/flux-operator-mcp fix above.
 "aqua:mikefarah/yq" = "4.54.3"
 "aqua:jqlang/jq" = "1.8.2"
-"aqua:koalaman/shellcheck" = "0.11.0"
+"aqua:koalaman/shellcheck" = "0.12.0"
 # NOT aqua:1password/cli - aqua's registry entry for that package has no
 # repo_owner/repo_name (1Password CLI isn't distributed via a normal GitHub
 # releases repo), so `mise install` fails outright with "failed to fetch
