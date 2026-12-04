@@ -6,7 +6,6 @@ metadata:
   name: qui
 
 spec:
-
   chartRef:
     kind: OCIRepository
     name: qui
@@ -14,9 +13,7 @@ spec:
   interval: 1h
 
   values:
-
     controllers:
-
       qui:
         annotations:
           reloader.stakater.com/auto: "true"
@@ -60,7 +57,7 @@ spec:
             securityContext:
               allowPrivilegeEscalation: false
               readOnlyRootFilesystem: true
-              capabilities: {drop: ["ALL"]}
+              capabilities: { drop: ["ALL"] }
 
     defaultPodOptions:
       labels:
@@ -90,3 +87,35 @@ spec:
     persistence:
       config:
         existingClaim: "{{ .Release.Name }}"
+      # Read-only copies of qBittorrent's NFS mounts, at the SAME container paths,
+      # so qui's "Local Filesystem Access" can stat torrent files and resolve
+      # HARDLINK_SCOPE (TRaSH qui_workflows noHL rules).
+      media:
+        type: nfs
+        server: nas.internal
+        path: /downloads_staging
+        globalMounts:
+          - path: /media/downloads/qbittorrent
+            subPath: qbittorrent
+            readOnly: true
+      media-tv:
+        type: nfs
+        server: nas.internal
+        path: /media_tv
+        globalMounts:
+          - path: /media/tv
+            readOnly: true
+      media-music:
+        type: nfs
+        server: nas.internal
+        path: /media_music
+        globalMounts:
+          - path: /media/music-downloads
+            readOnly: true
+      media-movies:
+        type: nfs
+        server: nas.internal
+        path: /media_movies
+        globalMounts:
+          - path: /media/movies-downloads
+            readOnly: true
