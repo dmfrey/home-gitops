@@ -197,7 +197,7 @@ spec:
               # BadSqlGrammar (#5735). Also a Paketo builder refresh (0.0.203 -> 0.0.206, envoy#365). Backend only: no Liquibase
               # changesets, no env var changes (RATE_CHANGE stays enabled from #5735), frontend unchanged (83aebbf).
               # Rollback: revert to 522740a (no database step), or drop ENVOY_REDUCER_DETECTION_RATECHANGE_ENABLED.
-              tag: v2.1.0@sha256:d82e30416b2af20980dda385d02af3cdc0d7d2c3661593b26d2caf3367a6f554
+              tag: v2.4.0@sha256:a6f777f38a700cdb3b24df80878adcdf3ecacd559a3f064beef8acc5b2009122
             # Authentik client id/secret for the "envoy" application, from the
             # 1Password item project-envoy (see externalsecret.yaml).
             envFrom:
@@ -306,7 +306,7 @@ spec:
               # restart that /api/stats maxClustersPerSource lists all four at 2000 (a missing one = key did not bind).
               # home-gitops#6219 follow-up: also holds envoy.reducer.changes (home-gitops as the config repo, same as staging,
               # #5946). The clone cache is the emptyDir mounted at /var/cache/envoy-changes; a restart re-clones.
-              SPRING_APPLICATION_JSON: '{"envoy":{"reducer":{"changes":{"clone-directory":"/var/cache/envoy-changes","repos":[{"name":"home-gitops","category":"platform","url":"https://github.com/dmfrey/home-gitops.git","branch":"main","include":["kubernetes/**"],"browse":{"repo":"https://github.com/dmfrey/home-gitops","file":"https://github.com/dmfrey/home-gitops/blob/{ref}/{path}","commit":"https://github.com/dmfrey/home-gitops/commit/{sha}"},"sources":[{"path":"kubernetes/apps/rook-ceph/**","source":"infra/storage"},{"path":"kubernetes/apps/garage-system/**","source":"infra/object-storage"},{"path":"kubernetes/apps/flux-system/**","source":"platform/flux-system"},{"path":"kubernetes/apps/security/**","source":"app/security"}]}]},"detection":{"doc-links":{"source-products[infra/storage]":{"product":"ceph"},"source-products[infra/talos]":{"product":"talos"},"source-products[infra/object-storage]":{"product":"garage"},"source-products[platform/flux-system]":{"product":"flux"}}},"tickets":{"status":{"arguments":{"ticket_id":"{externalId}"}}},"templating":{"drain":{"source-overrides[app/media]":{"max-clusters":2000},"source-overrides[app/download]":{"max-clusters":2000},"source-overrides[app/home]":{"max-clusters":2000},"source-overrides[platform/observability]":{"max-clusters":2000}}}}}}'
+              SPRING_APPLICATION_JSON: '{"envoy":{"reducer":{"changes":{"clone-directory":"/var/cache/envoy-changes","repos":[{"name":"home-gitops","category":"platform","url":"https://github.com/dmfrey/home-gitops.git","branch":"main","include":["kubernetes/**"],"browse":{"repo":"https://github.com/dmfrey/home-gitops","file":"https://github.com/dmfrey/home-gitops/blob/{ref}/{path}","commit":"https://github.com/dmfrey/home-gitops/commit/{sha}"},"sources":[{"path":"kubernetes/apps/rook-ceph/**","source":"infra/storage"},{"path":"kubernetes/apps/garage-system/**","source":"infra/object-storage"},{"path":"kubernetes/apps/flux-system/**","source":"platform/flux-system"},{"path":"kubernetes/apps/security/**","source":"app/security"}]}]},"detection":{"doc-links":{"source-products[infra/storage]":{"product":"ceph"},"source-products[infra/talos]":{"product":"talos"},"source-products[infra/object-storage]":{"product":"garage"},"source-products[platform/flux-system]":{"product":"flux"}}},"tickets":{"status":{"arguments":{"ticket_id":"{externalId}"}}},"templating":{"drain":{"source-overrides[app/media]":{"max-clusters":2000},"source-overrides[app/download]":{"max-clusters":2000},"source-overrides[app/home]":{"max-clusters":2000},"source-overrides[platform/observability]":{"max-clusters":2000,"keep-content":true}}}}}}'
               # Raw-log tool (query_raw_logs, envoy#16/#5647). The property default is
               # http://localhost:3100, i.e. the pod itself, so every call was refused.
               # The Loki gateway is the same path Grafana's datasource uses; Loki has
@@ -491,7 +491,7 @@ spec:
               # home-gitops#6159: v1.1.0 frontend, with the v1.1.0 backend above. Not reversible by redeploying: rollback is restoring
               # CNPG backup envoy-cnpg-pre-v1.1.0, then the previous digests (backend v1.0.2@sha256:9c0dc3d1..., frontend below).
               # Previous (78f07d8): 78f07d856c669a981cf95178e7d9455dd3e47c80@sha256:77194c5c476906eb1fc28b282188ff7c23ef3faa19c2fd0d98fab91caa3f1352.
-              tag: v2.1.0@sha256:69955dcfcfbc667a678c5a5c446fc652176638f6659b3eff3b7f97a2340c3dd5
+              tag: v2.4.0@sha256:7224d2470aa7b484c69d10290f9eba5237aec828d20b1c8fbd5755a6e75ac4e6
             # Explicit port: the frontend has no app-template Service (its
             # Service is the standalone service-frontend.yaml), and a probe
             # with custom: false derives its port from the chart's service,
