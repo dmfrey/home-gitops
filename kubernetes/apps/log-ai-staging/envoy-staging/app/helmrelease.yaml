@@ -164,7 +164,7 @@ spec:
               # home-gitops#6332: v2.2.1 (connection timeouts envoy#545, phone layout envoy#541/#549, get_changes envoy#543). No new changesets.
               # Built-in DB socketTimeout 300 s / connectTimeout 10 s / keepalive / Hikari leak detection 5 min: do NOT override them via a JDBC URL parameter.
               # Previous (v2.2.0): v2.2.0@sha256:8568cbf6f55809bd306b3c35dcf0831107ae8081f35e1e6b87526c982ca454f6.
-              tag: v2.2.1@sha256:7b31dccca7dde55ebf5b6e2032ac531fb60343ab6f0126258e4b9634ba022929
+              tag: v2.4.0@sha256:a6f777f38a700cdb3b24df80878adcdf3ecacd559a3f064beef8acc5b2009122
             # Authentik client id/secret for the "envoy" application, from the
             # 1Password item project-envoy (see externalsecret.yaml).
             envFrom:
@@ -465,7 +465,7 @@ spec:
               # Previous (v2.1.0): v2.1.0@sha256:69955dcfcfbc667a678c5a5c446fc652176638f6659b3eff3b7f97a2340c3dd5.
               # home-gitops#6332: v2.2.1 frontend (phone layout).
               # Previous (v2.2.0): v2.2.0@sha256:778331528e44f140c8a13207134ee73863fe4505796c4072f4b64fca4bc1a72b.
-              tag: v2.2.1@sha256:ec7c86692c3a376610d45ba1d5b98d7b215f8153c5ee4e664af66a95430a546d
+              tag: v2.4.0@sha256:7224d2470aa7b484c69d10290f9eba5237aec828d20b1c8fbd5755a6e75ac4e6
             # Explicit port: the frontend has no app-template Service (its
             # Service is the standalone service-frontend.yaml), and a probe
             # with custom: false derives its port from the chart's service,
