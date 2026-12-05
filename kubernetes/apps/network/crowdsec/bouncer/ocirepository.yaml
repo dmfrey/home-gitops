@@ -10,6 +10,6 @@ spec:
     mediaType: application/vnd.cncf.helm.chart.content.v1.tar+gzip
     operation: copy
   ref:
-    tag: 0.8.4
-    digest: sha256:c0bd188de209cefd0a342ea3dfbb6a4d2c3909aadab352861bd633083c8d1a4a
+    tag: 0.8.5
+    digest: sha256:5430531e731f8036e92ed5ef1b967aebe4b8ace6d0c1ca6d99320748e7d33cfe
   url: oci://ghcr.io/kdwils/charts/envoy-proxy-bouncer
