@@ -164,7 +164,7 @@ spec:
               # home-gitops#6332: v2.2.1 (connection timeouts envoy#545, phone layout envoy#541/#549, get_changes envoy#543). No new changesets.
               # Built-in DB socketTimeout 300 s / connectTimeout 10 s / keepalive / Hikari leak detection 5 min: do NOT override them via a JDBC URL parameter.
               # Previous (v2.2.0): v2.2.0@sha256:8568cbf6f55809bd306b3c35dcf0831107ae8081f35e1e6b87526c982ca454f6.
-              tag: v2.5.1@sha256:5a300ff0b47d53ef8f1925c0bfe3856c4699266c665cdd96151a621a75de0cdc
+              tag: v2.6.0@sha256:1e197e292ca3e0964575fbb5eb1899e8a3ac11f140719abeca0fb85c790f4706
             # Authentik client id/secret for the "envoy" application, from the
             # 1Password item project-envoy (see externalsecret.yaml).
             envFrom:
@@ -266,6 +266,8 @@ spec:
               # home-gitops#6177 part 1 (staging only; envoy#432): turns on the query_metrics chat/MCP tool against the
               # cluster's Prometheus. No credential needed. Off by default; unset this to turn it off again.
               ENVOY_REDUCER_ASSIST_METRICS_BASE_URL: http://kube-prometheus-stack-prometheus.observability.svc.cluster.local:9090
+              # Temporary: short idle timeout to test envoy#609 (remove after the check).
+              ENVOY_REDUCER_ASSIST_MCP_SESSION_IDLE_TIMEOUT: 5m
               # home-gitops#6177 part 2 (staging only; envoy#431/#433): accepts Alertmanager webhooks at
               # /api/alerts/alertmanager (bearer token, envoy.deployers group). Off by default.
               ENVOY_REDUCER_ALERTS_ALERTMANAGER_ENABLED: "true"
@@ -465,7 +467,7 @@ spec:
               # Previous (v2.1.0): v2.1.0@sha256:69955dcfcfbc667a678c5a5c446fc652176638f6659b3eff3b7f97a2340c3dd5.
               # home-gitops#6332: v2.2.1 frontend (phone layout).
               # Previous (v2.2.0): v2.2.0@sha256:778331528e44f140c8a13207134ee73863fe4505796c4072f4b64fca4bc1a72b.
-              tag: v2.5.1@sha256:af75278c8246622a48293a417804130eb144ee763f867d37de42f53194cbe8f7
+              tag: v2.6.0@sha256:c48d18c90a0833e4e970c4ea427af8bb62f03708553b3825f0ef20aeac826d67
             # Explicit port: the frontend has no app-template Service (its
             # Service is the standalone service-frontend.yaml), and a probe
             # with custom: false derives its port from the chart's service,
