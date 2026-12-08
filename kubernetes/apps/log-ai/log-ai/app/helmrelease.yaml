@@ -197,7 +197,7 @@ spec:
               # BadSqlGrammar (#5735). Also a Paketo builder refresh (0.0.203 -> 0.0.206, envoy#365). Backend only: no Liquibase
               # changesets, no env var changes (RATE_CHANGE stays enabled from #5735), frontend unchanged (83aebbf).
               # Rollback: revert to 522740a (no database step), or drop ENVOY_REDUCER_DETECTION_RATECHANGE_ENABLED.
-              tag: v2.5.1@sha256:5a300ff0b47d53ef8f1925c0bfe3856c4699266c665cdd96151a621a75de0cdc
+              tag: v2.6.0@sha256:1e197e292ca3e0964575fbb5eb1899e8a3ac11f140719abeca0fb85c790f4706
             # Authentik client id/secret for the "envoy" application, from the
             # 1Password item project-envoy (see externalsecret.yaml).
             envFrom:
@@ -397,11 +397,6 @@ spec:
               # (args 18/21 vs 12/21 for qwen2.5:7b-instruct, same tool accuracy,
               # 3.4 s median latency; thinking arrives in a separate field).
               SPRING_AI_OPENAI_CHAT_MODEL: qwen3:8b
-              # Do not send the previous turn's reasoning back as reasoning_content
-              # (OpenAiChatOptions.replayReasoningContent, Spring AI 2.0.2+; null
-              # replays). Tests whether the read-vs-sent prompt gap on large tool
-              # results is replayed reasoning (dmfrey/envoy#599, home-gitops#6333).
-              SPRING_AI_OPENAI_CHAT_REPLAY_REASONING_CONTENT: "false"
               # Write a heap dump when the JVM runs out of heap (envoy#189), so the
               # next OOM can be diagnosed. The Paketo launcher appends its own memory
               # flags after this, so they are kept. The dump goes to the emptyDir at
@@ -496,7 +491,7 @@ spec:
               # home-gitops#6159: v1.1.0 frontend, with the v1.1.0 backend above. Not reversible by redeploying: rollback is restoring
               # CNPG backup envoy-cnpg-pre-v1.1.0, then the previous digests (backend v1.0.2@sha256:9c0dc3d1..., frontend below).
               # Previous (78f07d8): 78f07d856c669a981cf95178e7d9455dd3e47c80@sha256:77194c5c476906eb1fc28b282188ff7c23ef3faa19c2fd0d98fab91caa3f1352.
-              tag: v2.5.1@sha256:af75278c8246622a48293a417804130eb144ee763f867d37de42f53194cbe8f7
+              tag: v2.6.0@sha256:c48d18c90a0833e4e970c4ea427af8bb62f03708553b3825f0ef20aeac826d67
             # Explicit port: the frontend has no app-template Service (its
             # Service is the standalone service-frontend.yaml), and a probe
             # with custom: false derives its port from the chart's service,
