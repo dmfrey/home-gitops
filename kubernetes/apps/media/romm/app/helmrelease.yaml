@@ -192,3 +192,8 @@ spec:
       tmp:
         type: emptyDir
         medium: Memory
+      run:
+        type: emptyDir
+        medium: Memory
+        globalMounts:
+          - path: /run
