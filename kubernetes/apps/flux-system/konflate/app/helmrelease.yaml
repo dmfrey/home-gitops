@@ -34,7 +34,8 @@ spec:
     persistence:
       enabled: true
       storageClass: ceph-block
-      size: 5Gi
+      # Was 5Gi; hit 99.6% on 2026-12-08 and renders of #6412 and #6420 failed with cache write errors.
+      size: 10Gi
 
     monitoring:
       serviceMonitor:
