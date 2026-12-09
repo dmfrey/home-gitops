@@ -22,7 +22,7 @@ spec:
           app:
             image:
               repository: ghcr.io/anomalyco/opencode
-              tag: 2.4.5@sha256:43f16071bfdb76c734c30d9b93d56cbfd6702846f821ac28ada5d2dc386ba15a
+              tag: 2.4.6@sha256:d5863713d6f656a7901a7778ad3a955f206075e0c4a46494db8ba302d2571478
 
             command:
               - opencode
