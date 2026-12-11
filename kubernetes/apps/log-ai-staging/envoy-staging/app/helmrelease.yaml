@@ -175,8 +175,6 @@ spec:
             env:
               TZ: America/New_York
               DEPLOYMENT_ENVIRONMENT: staging
-              # TEMPORARY (home-gitops#6472, envoy#610 cap test): remove after the test.
-              SPRING_AI_TOOLS_LIMITS_MAX_TOTAL_TOOL_CALLS: "2"
               # Sign-in (envoy#23). Auth is on by default, so the pod will not
               # start without the client id/secret (envFrom above) and these.
               # The Authentik application is `envoy` (browser, confidential) and
