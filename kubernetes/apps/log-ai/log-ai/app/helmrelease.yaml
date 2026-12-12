@@ -491,7 +491,7 @@ spec:
               # home-gitops#6159: v1.1.0 frontend, with the v1.1.0 backend above. Not reversible by redeploying: rollback is restoring
               # CNPG backup envoy-cnpg-pre-v1.1.0, then the previous digests (backend v1.0.2@sha256:9c0dc3d1..., frontend below).
               # Previous (78f07d8): 78f07d856c669a981cf95178e7d9455dd3e47c80@sha256:77194c5c476906eb1fc28b282188ff7c23ef3faa19c2fd0d98fab91caa3f1352.
-              tag: v2.7.0@sha256:ca721f4e1ed47ac74a7947044daaa7f0b6bf3fb3677c32b72a8fc2a3ff33ddd0
+              tag: v2.8.1@sha256:1c0ba8669bde6f333223a8c9dc9a18cafb803915c00524058af60951a02542cd
             # Explicit port: the frontend has no app-template Service (its
             # Service is the standalone service-frontend.yaml), and a probe
             # with custom: false derives its port from the chart's service,
