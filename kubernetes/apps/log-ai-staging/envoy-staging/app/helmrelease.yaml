@@ -469,7 +469,7 @@ spec:
               # Previous (v2.2.0): v2.2.0@sha256:778331528e44f140c8a13207134ee73863fe4505796c4072f4b64fca4bc1a72b.
               # home-gitops#6472: v2.8.0 frontend.
               # Previous (v2.7.0): v2.7.0@sha256:ca721f4e1ed47ac74a7947044daaa7f0b6bf3fb3677c32b72a8fc2a3ff33ddd0.
-              tag: v2.8.0@sha256:d11626965b71b8265160abfdcdd0c3ddba461c3756591443a512c82aa25b329e
+              tag: v2.8.1@sha256:1c0ba8669bde6f333223a8c9dc9a18cafb803915c00524058af60951a02542cd
             # Explicit port: the frontend has no app-template Service (its
             # Service is the standalone service-frontend.yaml), and a probe
             # with custom: false derives its port from the chart's service,
