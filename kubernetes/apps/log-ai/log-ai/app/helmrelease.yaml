@@ -197,7 +197,7 @@ spec:
               # BadSqlGrammar (#5735). Also a Paketo builder refresh (0.0.203 -> 0.0.206, envoy#365). Backend only: no Liquibase
               # changesets, no env var changes (RATE_CHANGE stays enabled from #5735), frontend unchanged (83aebbf).
               # Rollback: revert to 522740a (no database step), or drop ENVOY_REDUCER_DETECTION_RATECHANGE_ENABLED.
-              tag: v2.7.0@sha256:84a0578c6ffa1b38d75eabf72349340be86dddc825231d2d408f64fcc199896f
+              tag: v2.8.1@sha256:9ff14c33b5faa37413aa79890baf8447aee60699a4e2b60ba19a5981984b7bc2
             # Authentik client id/secret for the "envoy" application, from the
             # 1Password item project-envoy (see externalsecret.yaml).
             envFrom:
