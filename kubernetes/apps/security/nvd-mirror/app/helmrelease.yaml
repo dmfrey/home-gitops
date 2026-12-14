@@ -1,0 +1,89 @@
+---
+# yaml-language-server: $schema=https://k8s-schemas.home-operations.com/helm.toolkit.fluxcd.io/helmrelease_v2.json
+apiVersion: helm.toolkit.fluxcd.io/v2
+kind: HelmRelease
+metadata:
+  name: &app nvd-mirror
+spec:
+  chartRef:
+    kind: OCIRepository
+    name: nvd-mirror
+  interval: 1h
+  values:
+    controllers:
+      nvd-mirror:
+        annotations:
+          secret.reloader.stakater.com/reload: nvd-mirror-secret
+        # The image runs supervisord as root (httpd on :80 + crond + a first-start
+        # mirror run), so it cannot use runAsNonRoot.
+        initContainers:
+          # fresh ceph-block volume is root-owned; the mirror job runs as "mirror"
+          chown:
+            image: &image
+              repository: jeremylong/open-vulnerability-data-mirror
+              tag: v9.0.7@sha256:69625155280319300923f644b95784554eb35ef71c69fe87508ffc91b59ef407
+            command:
+              - sh
+              - -c
+              - chown -R mirror:mirror /usr/local/apache2/htdocs
+        containers:
+          app:
+            image: *image
+            env:
+              JAVA_OPT: -Xmx3g
+              NVD_API_KEY:
+                valueFrom:
+                  secretKeyRef:
+                    name: nvd-mirror-secret
+                    key: NVD_API_KEY
+            probes:
+              liveness: &probe
+                enabled: true
+                custom: true
+                spec:
+                  httpGet:
+                    path: /
+                    port: &port 80
+                  periodSeconds: 30
+                  failureThreshold: 5
+              readiness: *probe
+              startup:
+                enabled: true
+                custom: true
+                spec:
+                  httpGet:
+                    path: /
+                    port: *port
+                  periodSeconds: 10
+                  failureThreshold: 30
+            securityContext:
+              allowPrivilegeEscalation: false
+            resources:
+              requests:
+                cpu: 100m
+                memory: 2Gi
+              limits:
+                memory: 4Gi
+    service:
+      app:
+        controller: nvd-mirror
+        ports:
+          http:
+            port: *port
+    route:
+      app:
+        hostnames:
+          - nvd-mirror.dmfrey.com
+        parentRefs:
+          - name: envoy-internal
+            namespace: network
+            sectionName: https
+        rules:
+          - backendRefs:
+              - name: *app
+                port: *port
+    persistence:
+      data:
+        existingClaim: nvd-mirror
+        globalMounts:
+          - path: /usr/local/apache2/htdocs
