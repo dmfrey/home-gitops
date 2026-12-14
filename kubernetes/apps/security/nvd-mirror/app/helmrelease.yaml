@@ -41,8 +41,9 @@ spec:
                 enabled: true
                 custom: true
                 spec:
-                  httpGet:
-                    path: /
+                  # TCP check: an HTTP GET on / makes Apache log denied errors for the
+                  # mirror's hidden dirs and lost+found on every probe
+                  tcpSocket:
                     port: &port 80
                   periodSeconds: 30
                   failureThreshold: 5
@@ -51,8 +52,7 @@ spec:
                 enabled: true
                 custom: true
                 spec:
-                  httpGet:
-                    path: /
+                  tcpSocket:
                     port: *port
                   periodSeconds: 10
                   failureThreshold: 30
