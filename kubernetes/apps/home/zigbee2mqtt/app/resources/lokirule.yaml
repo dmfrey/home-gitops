@@ -12,3 +12,14 @@ groups:
         annotations:
           app: "{{ $labels.app }}"
           summary: "{{ $labels.app }} is unable to reach MQTT"
+      - alert: ZigbeeCoordinatorInvalidParam
+        expr: |
+          sum by (app) (count_over_time({app="zigbee2mqtt"} |= "INVALID_PARAM"[5m])) > 10
+        for: 1m
+        labels:
+          severity: critical
+          category: logs
+        annotations:
+          app: "{{ $labels.app }}"
+          summary: "{{ $labels.app }} coordinator is rejecting every command (INVALID_PARAM)"
+          description: "More than 10 INVALID_PARAM lines in 5 minutes; the normal baseline is 0. Likely a coordinator radio reset while Z2M stays online. Runbook: restart zigbee2mqtt-0 (the coordinator radio reset); see Koenkk/zigbee2mqtt#33358."
