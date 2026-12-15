@@ -86,6 +86,10 @@ spec:
           memory: 32Mi
         limits:
           memory: 256Mi
+      rules:
+        # Load loki_rule ConfigMaps from every namespace, not just
+        # observability (the zigbee rules live in home).
+        searchNamespace: ALL
 
     lokiCanary:
       enabled: false
