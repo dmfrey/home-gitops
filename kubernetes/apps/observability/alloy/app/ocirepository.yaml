@@ -10,6 +10,6 @@ spec:
     mediaType: application/vnd.cncf.helm.chart.content.v1.tar+gzip
     operation: copy
   ref:
-    tag: 1.16.1
-    digest: sha256:8c5d437dfe40c179c469d3ab4176101f2597a235730828532daef823c1619289
+    tag: 1.17.0
+    digest: sha256:dbddeffcb45c54ad8147691f699ee99cbd5f55283d33a40ee3a1aaf0458db52c
   url: oci://ghcr.io/home-operations/charts-mirror/alloy
