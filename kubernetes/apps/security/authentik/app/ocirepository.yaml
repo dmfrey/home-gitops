@@ -10,6 +10,6 @@ spec:
     mediaType: application/vnd.cncf.helm.chart.content.v1.tar+gzip
     operation: copy
   ref:
-    tag: 2026.11.0
-    digest: sha256:fa303d033d4e32b27f291f222cdca76082126edcb4e7fbafa7d0f394a70881e5
+    tag: 2026.11.1
+    digest: sha256:ff66398b460cafae43265a3b0a180e1e3d0017ba5e38783e9805779ed8689e86
   url: oci://ghcr.io/goauthentik/helm-charts/authentik
