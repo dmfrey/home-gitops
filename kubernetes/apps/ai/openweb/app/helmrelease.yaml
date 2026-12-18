@@ -18,7 +18,7 @@ spec:
           app:
             image:
               repository: ghcr.io/open-webui/open-webui
-              tag: v0.14.0-ollama@sha256:b502f37f6c09750f700d3c7974f73ebace7dc3b3c4d2a40cc5fbcc6d790c72eb
+              tag: v0.14.1-ollama@sha256:638d362dc29524f76c8eb720957192e4bbee90f70791b225e8ccc1cf914c3d7d
             env:
               TZ: America/New_York
               ENABLE_OPENAI_API: False
