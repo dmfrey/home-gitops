@@ -19,6 +19,16 @@
       separateMinorPatch: true,
     },
     {
+      // 2026-12-19: flate 0.8.1 and 0.8.2 fail `flate test kustomization` with
+      // "OCIRepository ... not found" on any one-line change to an app whose
+      // ks.yaml uses postBuild.substituteFrom (home-operations/flate#1774),
+      // which turned Flate red on #6532/#6534/#6537/#6541. 0.8.0 passes.
+      // Lift this hold once a release fixing #1774 is out.
+      description: "Hold flate at 0.8.0 (0.8.1/0.8.2 break changed-only kustomization tests, flate#1774)",
+      matchPackageNames: ["home-operations/flate", "github:home-operations/flate"],
+      allowedVersions: "<=0.8.0",
+    },
+    {
       // 2026-10-28: Renovate's github-actions manager reads `version:` on the
       // jdx/mise-action steps as the mise release and auto-merged
       // v2026.10.18 -> v2026.10.19 (f81789b8e) at 03:07Z, which silently undid
