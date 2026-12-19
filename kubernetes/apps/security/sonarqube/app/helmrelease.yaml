@@ -46,6 +46,12 @@ spec:
               SONAR_WEB_CONTEXT: /
               SONAR_CORE_SERVERBASEURL: https://sonarqube.dmfrey.com
               SONAR_TELEMETRY_ENABLE: "false"
+              # TEMPORARY (SAML "CSRF state value is invalid" diagnosis): log the OAUTHSTATE cookie
+              # (a sha256 of the one-time state) and the RelayState form field on every request, to
+              # compare them on /oauth2/callback/saml. Revert once the cause is known.
+              SONAR_WEB_ACCESSLOGS_PATTERN: >-
+                %h %l %u [%t] "%r" %s %b "%i{Referer}" "%i{User-Agent}" "%reqAttribute{ID}" %D
+                oauthstate=%requestCookie{OAUTHSTATE} relaystate=%requestParameter{RelayState}
             probes:
               liveness:
                 enabled: true
