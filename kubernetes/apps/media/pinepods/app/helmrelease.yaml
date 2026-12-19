@@ -19,7 +19,7 @@ spec:
           app:
             image:
               repository: madeofpendletonwool/pinepods
-              tag: 0.9.2@sha256:a0463a3a2d7762ba198f94c6aee8856feb0393594792ad0466ae4c170e4bb86c
+              tag: 0.9.3@sha256:42f242580b563e262314faa2da9ac271cb10a33de8b8f79b83784cc61e903b7a
             env:
               TZ: America/New_York
               PUID: 1000
