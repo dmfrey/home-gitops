@@ -192,6 +192,16 @@ spec:
           immich-server:
             app:
               - path: /tmp
+
+      # Immich v4 recommends mounting /cache on the server (ephemeral,
+      # re-downloadable data, first use: reverse geocoding). emptyDir keeps
+      # it on the node's local disk; the root filesystem is read-only.
+      server-cache:
+        type: emptyDir
+        advancedMounts:
+          immich-server:
+            app:
+              - path: /cache
           # Python's tempfile module needs a writable /tmp too - confirmed
           # via a throwaway non-root fact-finding rig (hardening-test
           # namespace, 2026-08-29): FileNotFoundError: No usable temporary
