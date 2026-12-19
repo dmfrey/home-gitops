@@ -19,7 +19,7 @@ You are running a routine health sweep of a 3-node Talos Linux homelab cluster (
 
 ## Known and accepted — do not report as new problems
 
-- `stigs/emasser` ExternalSecret not ready (waiting on a 1Password item; the CronJob fails until it exists)
+- `stigs/emasser` ExternalSecret not ready (waiting on a 1Password item; the CronJob fails until it exists), and the resulting `KubeJobFailed` alert for the daily `stigs/emasser-*` jobs and their failed Job/pod objects
 - Hourly etcd fsync spikes to 15-30 ms; `NodeMemoryMajorPagesFaults` on k8s-0; `KubeMemoryOvercommit` (accepted)
 - `rook-ceph-crashcollector` cephx auth errors in logs (cosmetic; Ceph stays HEALTH_OK)
 - UNAS bay 4 disk (HGST HUH721212ALE601, serial `8HGAK5RY`) has **3 uncorrectable sectors** as of 2026-12-19: this is the baseline. Report it only if the count rises, or any other disk is non-zero.
