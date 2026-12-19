@@ -29,6 +29,23 @@
       allowedVersions: "<=0.8.0",
     },
     {
+      // 2026-12-19: Renovate proposed Kubernetes 1.38.0 (#6528) but Talos 1.14.x
+      // supports Kubernetes 1.33-1.37 only (support matrix); 1.38 arrives with
+      // Talos 1.15 (rc.0 out, release listed 2026-12-23, TBD), and
+      // `talosctl upgrade-k8s` rejects unsupported targets (same failure as the
+      // 1.37.0 attempt on Talos 1.13.9). Lift once the cluster is on Talos 1.15.
+      description: "Hold Kubernetes at 1.37.x until the cluster is on Talos 1.15 (Talos 1.14 supports 1.33-1.37)",
+      matchDatasources: ["docker"],
+      matchPackageNames: [
+        "/kube-apiserver/",
+        "/kube-controller-manager/",
+        "/kube-proxy/",
+        "/kube-scheduler/",
+        "/kubelet/",
+      ],
+      allowedVersions: "<1.38.0",
+    },
+    {
       // 2026-10-28: Renovate's github-actions manager reads `version:` on the
       // jdx/mise-action steps as the mise release and auto-merged
       // v2026.10.18 -> v2026.10.19 (f81789b8e) at 03:07Z, which silently undid
