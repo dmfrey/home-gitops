@@ -9,6 +9,11 @@ spec:
     kind: OCIRepository
     name: music-assistant
   interval: 1h
+  # 2026-12-19: the 2.11.x library DB migration (schema 58 -> 76 on ~5 GB of
+  # library data) takes ~4-5 min before the pod is Ready. The default 5m Helm
+  # timeout fired mid-migration and rolled back to 2.10.16, whose own downgrade
+  # attempt then broke the database (needed a restore from kopiur).
+  timeout: 20m
   values:
     controllers:
       music-assistant:
