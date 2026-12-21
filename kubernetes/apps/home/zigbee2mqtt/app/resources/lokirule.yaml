@@ -23,3 +23,36 @@ groups:
           app: "{{ $labels.app }}"
           summary: "{{ $labels.app }} coordinator is rejecting every command (INVALID_PARAM)"
           description: "More than 10 INVALID_PARAM lines in 5 minutes; the normal baseline is 0. Likely a coordinator radio reset while Z2M stays online. Runbook: restart zigbee2mqtt-0 (the coordinator radio reset); see Koenkk/zigbee2mqtt#33358."
+      - alert: ZigbeeAdapterDisconnected
+        expr: |
+          sum by (app) (count_over_time({app="zigbee2mqtt"} |~ "ECONNRESET|Adapter disconnected"[5m])) > 0
+        for: 0m
+        labels:
+          severity: critical
+          category: logs
+        annotations:
+          app: "{{ $labels.app }}"
+          summary: "{{ $labels.app }} lost its coordinator adapter connection"
+          description: "ECONNRESET or Adapter disconnected seen in the last 5 minutes. Expected once during an SLZB firmware flash; otherwise check the SLZB and the network path to it."
+      - alert: ZigbeeCoordinatorBufferFull
+        expr: |
+          sum by (app) (count_over_time({app="zigbee2mqtt"} |= "BUFFER_FULL"[5m])) > 5
+        for: 2m
+        labels:
+          severity: critical
+          category: logs
+        annotations:
+          app: "{{ $labels.app }}"
+          summary: "{{ $labels.app }} coordinator buffers are full (BUFFER_FULL)"
+          description: "More than 5 BUFFER_FULL lines in 5 minutes for 2 minutes; the normal baseline is 0. The coordinator is saturated or wedged."
+      - alert: ZigbeeCommandTimeoutsHigh
+        expr: |
+          sum by (app) (count_over_time({app="zigbee2mqtt"} |~ "timed out after|Timeout after"[5m])) > 30
+        for: 10m
+        labels:
+          severity: warning
+          category: logs
+        annotations:
+          app: "{{ $labels.app }}"
+          summary: "{{ $labels.app }} has a high command timeout rate"
+          description: "More than 30 command timeouts per 5 minutes for 10 minutes (normal is 1-2, scene starts peak around 14). Starting thresholds, tune as needed."
