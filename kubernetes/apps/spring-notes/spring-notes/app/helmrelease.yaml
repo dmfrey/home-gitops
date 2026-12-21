@@ -23,7 +23,7 @@ spec:
             image:
               repository: ghcr.io/dmfrey/spring-notes
               # renovate: datasource=docker depName=ghcr.io/dmfrey/spring-notes versioning=semver
-              tag: v4.1.0@sha256:b0d4816f0519cd967019602bf91febec3bcbd708e4fe2afff05187b268dcdafb
+              tag: v4.2.0@sha256:6f9cba8f51cef8b1e00fa95e5ff2c3262f568e8235f3305d84078c37db015de5
             env:
               TZ: America/New_York
               DEPLOYMENT_ENVIRONMENT: homelab
