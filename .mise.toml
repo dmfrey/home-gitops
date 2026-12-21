@@ -13,7 +13,7 @@ postinstall = "lefthook install"
 "aqua:evilmartians/lefthook" = "2.3.3"
 "aqua:rhysd/actionlint" = "1.7.12"
 "aqua:zizmorcore/zizmor" = "1.33.1"
-"just" = "1.59.0"
+"just" = "1.60.0"
 "uv" = "0.14.0"
 # flux-local is deprecated/sunsetted upstream in favor of flate (and
 # konflate) - our own .github/workflows/flate.yaml already uses flate in
