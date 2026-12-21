@@ -1,0 +1,19 @@
+---
+# yaml-language-server: $schema=https://k8s-schemas.home-operations.com/monitoring.coreos.com/prometheusrule_v1.json
+apiVersion: monitoring.coreos.com/v1
+kind: PrometheusRule
+metadata:
+  name: zigbee2mqtt
+spec:
+  groups:
+    - name: zigbee2mqtt.rules
+      rules:
+        - alert: ZigbeeCoordinatorRestarting
+          expr: |
+            increase(kube_pod_container_status_restarts_total{namespace="home", pod=~"zigbee2mqtt(-02)?-0", container="app"}[30m]) >= 2
+          for: 0m
+          labels:
+            severity: critical
+          annotations:
+            summary: "{{ $labels.pod }} restarted {{ $value | humanize }} times in 30m"
+            description: "Zigbee2MQTT is crash-looping or its coordinator adapter keeps disconnecting. Check the adapter (SLZB) and the pod logs."

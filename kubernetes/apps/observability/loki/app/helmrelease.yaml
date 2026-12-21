@@ -30,6 +30,19 @@ spec:
           ruler: loki
           admin: loki
 
+      # Rules arrive as loki_rule ConfigMaps via the loki-sc-rules sidecar, which
+      # writes to /rules/fake (tenant dir; auth is disabled so the tenant is
+      # "fake"). The ruler must read that local dir (not the S3 default, which
+      # silently loaded nothing) and needs an Alertmanager to deliver to.
+      rulerConfig:
+        storage:
+          type: local
+          local:
+            directory: /rules
+        rule_path: /var/loki/ruler-rules
+        alertmanager_url: http://kube-prometheus-stack-alertmanager.observability.svc.cluster.local:9093
+        enable_api: true
+
       schemaConfig:
         configs:
           - from: "2024-04-01"
@@ -87,6 +100,7 @@ spec:
         limits:
           memory: 256Mi
       rules:
+        folder: /rules/fake
         # Load loki_rule ConfigMaps from every namespace, not just
         # observability (the zigbee rules live in home).
         searchNamespace: ALL
