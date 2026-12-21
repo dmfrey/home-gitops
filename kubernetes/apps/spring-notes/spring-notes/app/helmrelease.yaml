@@ -159,7 +159,7 @@ spec:
               # feature (spring-notes PR #97, 2026-09-14) that shipped in the
               # same v4.0.0 release as the backend - frontend and backend
               # should now stay in lockstep via Renovate like every other app.
-              tag: v4.1.0@sha256:76d3d1957df929a90a18b82ffe73927704da4bd1e6ad3f9da66230de67d17cf2
+              tag: v4.2.0@sha256:e326db2ba09790c0be603bba8c5123f67e93a373619031a17012cd6143db28f4
             probes:
               liveness: &probes
                 enabled: true
