@@ -8,9 +8,9 @@ resources:
   - ./horizontalpodautoscaler.yaml
 
 configMapGenerator:
-  - name: zigbee-loki-rules
+  - name: zigbee-02-loki-rules
     files:
-      - zigbee.yaml=./resources/lokirule.yaml
+      - zigbee-02.yaml=./resources/lokirule.yaml
     options:
       labels:
         loki_rule: "true"
