@@ -12,7 +12,7 @@ spec:
   values:
     image:
       repository: ghcr.io/intel/xpumanager/xpumd
-      tag: v2.0.0-rc.0@sha256:8f020012f68888314402c0332a53718ace4ade9913476bbd125af89edb760a8b
+      tag: v2.4.0@sha256:de6c8051b2fe0bc47535c067cdeb2803f03f2e67d0c4557813e58bc69414812a
     gpuAccess: dra
     nodeSelector:
       node.kubernetes.io/gpu: "true"
@@ -22,55 +22,3 @@ spec:
     grafana:
       dashboards: true
       namespace: kube-system
-  postRenderers:
-    - kustomize:
-        patches:
-          - patch: |-
-              - op: replace
-                path: /metadata/labels/app.kubernetes.io~1version
-                value: 2.0.0-rc.0
-            target:
-              labelSelector: "app.kubernetes.io/instance=xpumd"
-          - patch: |-
-              apiVersion: v1
-              kind: ConfigMap
-              metadata:
-                name: xpumd-config
-              data:
-                config.yaml: |-
-                  exporters:
-                    intelxpuinfo:
-                      # The Intel GPU DRA kubelet plugin v0.12.1 dials /run/xpumd/intel_xpu_info.sock
-                      # (DefaultSocketFilename in cmd/kubelet-gpu-plugin/xpumd.go). The old name,
-                      # intelxpuinfo.sock, made the plugin crash-loop with "failed to connect to xpumd"
-                      # after the 0.12.0 -> 0.12.1 chart bump (home-gitops#5883).
-                      endpoint: /run/xpumd/intel_xpu_info.sock
-                    prometheus:
-                      endpoint: 0.0.0.0:8080
-                  extensions: {}
-                  processors:
-                    intelxpustatus: {}
-                  receivers:
-                    intelxpu:
-                      collection_interval: 5s
-                      initial_delay: 1s
-                      log_level: info
-                      metrics: {}
-                      sampling_interval: 1s
-                      timeout: 0
-                  service:
-                    pipelines:
-                      metrics:
-                        exporters:
-                        - intelxpuinfo
-                        - prometheus
-                        processors:
-                        - intelxpustatus
-                        receivers:
-                        - intelxpu
-                    telemetry:
-                      logs:
-                        level: info
-            target:
-              kind: ConfigMap
-              name: xpumd-config
