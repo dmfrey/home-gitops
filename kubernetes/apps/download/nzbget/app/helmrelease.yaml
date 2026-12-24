@@ -44,8 +44,14 @@ spec:
               TZ: America/New_York
               PATH: /tools/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
               LD_LIBRARY_PATH: /tools/lib
+            # Post-processing moves finished downloads between NFS exports as a
+            # full copy (e.g. 12 GB movies), during which the web endpoint can
+            # stop answering for minutes. A 30s liveness window killed nzbget
+            # mid-copy, and it restarted the same copy from zero (580 restarts,
+            # 2026-12-23). Liveness now tolerates ~15 min; readiness stays
+            # strict so the route drops out while it is busy.
             probes:
-              liveness: &probes
+              liveness:
                 enabled: true
                 custom: true
                 spec:
@@ -54,9 +60,19 @@ spec:
                     port: *port
                   initialDelaySeconds: 0
                   periodSeconds: 10
-                  timeoutSeconds: 1
+                  timeoutSeconds: 10
+                  failureThreshold: 90
+              readiness:
+                enabled: true
+                custom: true
+                spec:
+                  httpGet:
+                    path: /jsonrpc/status
+                    port: *port
+                  initialDelaySeconds: 0
+                  periodSeconds: 10
+                  timeoutSeconds: 5
                   failureThreshold: 3
-              readiness: *probes
             securityContext:
               allowPrivilegeEscalation: false
               readOnlyRootFilesystem: true
