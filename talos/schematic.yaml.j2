@@ -110,8 +110,14 @@ customization:
       # seen with the open driver (cold boot, dock connected, r8152 blacklisted,
       # GPU Operator staged - none of that changed the outcome with open) - see
       # siderolabs/talos discussion #13896.
-      - siderolabs/nonfree-kmod-nvidia
-      - siderolabs/nvidia-container-toolkit
+      # 2026-12-24: moved to the -production flavors. The unsuffixed names are
+      # gone in Talos 1.15 (factory returns HTTP 400); on 1.14.9 the factory only
+      # offers -lts (580.x) and -production (595.x), and -production is the one
+      # branch that stays on the same driver generation across 1.14.9 -> 1.15.0
+      # (-lts jumps to 620.x at 1.15). Staged on 1.14.9 first so the driver change
+      # is tested separately from the kernel/Talos 1.15 change.
+      - siderolabs/nonfree-kmod-nvidia-production
+      - siderolabs/nvidia-container-toolkit-production
       {% endif %}
       - siderolabs/nvme-cli               # NVMe command line tools
       - siderolabs/thunderbolt             # USB4/TB4 PCIe tunneling (planned eGPU)
