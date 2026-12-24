@@ -9,6 +9,12 @@ spec:
     kind: OCIRepository
     name: xpumd
   interval: 1h
+  # xpumd 2.4.0's values.schema.json $refs a remote k8s JSON schema over HTTP,
+  # which flate (CI) and helm cannot resolve offline.
+  install:
+    disableSchemaValidation: true
+  upgrade:
+    disableSchemaValidation: true
   values:
     image:
       repository: ghcr.io/intel/xpumanager/xpumd
