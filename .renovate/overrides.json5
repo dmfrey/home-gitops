@@ -19,16 +19,6 @@
       separateMinorPatch: true,
     },
     {
-      // 2026-12-19: flate 0.8.1 and 0.8.2 fail `flate test kustomization` with
-      // "OCIRepository ... not found" on any one-line change to an app whose
-      // ks.yaml uses postBuild.substituteFrom (home-operations/flate#1774),
-      // which turned Flate red on #6532/#6534/#6537/#6541. 0.8.0 passes.
-      // Lift this hold once a release fixing #1774 is out.
-      description: "Hold flate at 0.8.0 (0.8.1/0.8.2 break changed-only kustomization tests, flate#1774)",
-      matchPackageNames: ["home-operations/flate", "github:home-operations/flate"],
-      allowedVersions: "<=0.8.0",
-    },
-    {
       // 2026-12-19: Renovate proposed Kubernetes 1.38.0 (#6528) but Talos 1.14.x
       // supports Kubernetes 1.33-1.37 only (support matrix); 1.38 arrives with
       // Talos 1.15 (rc.0 out, release listed 2026-12-23, TBD), and

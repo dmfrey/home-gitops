@@ -60,14 +60,8 @@ jobs:
           # broke every PR's Flate CI uniformly. A release-age buffer avoids
           # this class of day-one breakage without a version pin going stale.
           minimum_release_age: 3d
-          # Pinned to 0.8.0: flate 0.8.1/0.8.2 fail `flate test kustomization`
-          # with "OCIRepository ... not found" on any one-line change to an app
-          # whose ks.yaml uses postBuild.substituteFrom
-          # (home-operations/flate#1774). Reproduced locally; 0.8.0 passes.
-          # Unpin (and lift the Renovate hold in .renovate/overrides.json5)
-          # once a fixed release is out.
           tool_versions: |
-            github:home-operations/flate 0.8.0
+            github:home-operations/flate latest
           # tool_versions only ADDS a .tool-versions file - it doesn't
           # replace .mise.toml, and `mise install` with no args installs
           # EVERYTHING in that file too (flux2, flux-operator-mcp,
