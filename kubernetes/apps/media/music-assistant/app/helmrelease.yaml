@@ -1,4 +1,5 @@
 ---
+# flate 0.8.3 test: harmless one-line change on a substituteFrom app
 # yaml-language-server: $schema=https://k8s-schemas.home-operations.com/helm.toolkit.fluxcd.io/helmrelease_v2.json
 apiVersion: helm.toolkit.fluxcd.io/v2
 kind: HelmRelease

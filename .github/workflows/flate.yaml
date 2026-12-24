@@ -67,7 +67,7 @@ jobs:
           # Unpin (and lift the Renovate hold in .renovate/overrides.json5)
           # once a fixed release is out.
           tool_versions: |
-            github:home-operations/flate 0.8.0
+            github:home-operations/flate 0.8.3
           # tool_versions only ADDS a .tool-versions file - it doesn't
           # replace .mise.toml, and `mise install` with no args installs
           # EVERYTHING in that file too (flux2, flux-operator-mcp,
