@@ -96,7 +96,15 @@ installer:
   # old AOOSTAR AG02 dock - same negative result recurred on the current
   # PELADN Link S-3 dock too (`nvidia: load nvidia failed: no such device`,
   # GPU never enumerated on the PCIe bus). Reverted back to this ID.
-  image: factory.talos.dev/installer/382808c804bdc4c1a33f4064373ec7115c753bc9aced28dedba12390cd78bc9c:v1.14.9 # eGPU schematic (proprietary driver) - see `just talos gen-schematic-id-egpu-proprietary`
+  #
+  # 2026-12-24: moved the proprietary driver to the -production extension flavors
+  # (nonfree-kmod-nvidia-production + nvidia-container-toolkit-production, driver
+  # 595.112.07 on 1.14.9, was 580.x) - the unsuffixed names don't exist on Talos
+  # 1.15 and -production is the only branch that keeps the same driver generation
+  # across 1.14.9 -> 1.15.0. Staged on 1.14.9 first to test the driver change on
+  # its own. If NVreg_EnableGpuFirmware=0 is no longer honored by 595 and the
+  # boot hangs again, revert this image line to 382808c8...
+  image: factory.talos.dev/installer/4142b6cef3c6e3162133f4624258ad6a55250e8123000eb89371d7da3f373e34:v1.14.9 # eGPU schematic (proprietary driver, -production ext) - see `just talos gen-schematic-id-egpu-proprietary`
 provisioning:
   diskSelector:
     match: disk.model == "Samsung SSD 870"
