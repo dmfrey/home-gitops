@@ -13,10 +13,14 @@ spec:
       rules:
         - alert: LongRunningTransaction
           annotations:
-            description: Pod {{ $labels.pod }} is taking more than 5 minutes (300 seconds) for a query.
-            summary: A query is taking longer than 5 minutes.
+            description: Pod {{ $labels.pod }} has had a transaction open for {{ $value | humanizeDuration }}.
+            summary: A transaction is running longer than expected.
+          # Immich has a nightly transaction (around its 3 AM integrity check) that stays
+          # open for 21-24 minutes, so it gets a 30 minute limit.
           expr: |-
-            cnpg_backends_max_tx_duration_seconds > 300
+            cnpg_backends_max_tx_duration_seconds{job!="self-hosted/immich-cnpg"} > 300
+              or
+            cnpg_backends_max_tx_duration_seconds{job="self-hosted/immich-cnpg"} > 1800
           for: 1m
           labels:
             severity: warning
