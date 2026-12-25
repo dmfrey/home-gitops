@@ -7,6 +7,9 @@ metadata:
 spec:
   # Placeholder cadence - adjust once the real eMASS sync frequency is known.
   schedule: "0 6 * * *" # 2am America/New_York
+  # Fails every run until the `emasser` 1Password item exists. Remove this line
+  # once the eMASS key is in place.
+  suspend: true
   concurrencyPolicy: Forbid
   successfulJobsHistoryLimit: 3
   failedJobsHistoryLimit: 3
