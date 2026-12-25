@@ -18,7 +18,7 @@ spec:
   values:
     image:
       repository: ghcr.io/intel/xpumanager/xpumd
-      tag: v2.4.0@sha256:de6c8051b2fe0bc47535c067cdeb2803f03f2e67d0c4557813e58bc69414812a
+      tag: v2.4.1@sha256:a5d6f1f99fc97f1ba8a610dee2d71d3cc4715c851addce907abd2622586d2aaa
     gpuAccess: dra
     config:
       service:
