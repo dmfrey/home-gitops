@@ -20,6 +20,13 @@ spec:
       repository: ghcr.io/intel/xpumanager/xpumd
       tag: v2.4.0@sha256:de6c8051b2fe0bc47535c067cdeb2803f03f2e67d0c4557813e58bc69414812a
     gpuAccess: dra
+    config:
+      service:
+        pipelines:
+          metrics:
+            # The chart defines the prometheus exporter but leaves it out of the
+            # pipeline, so nothing listens on :8080 and every scrape fails.
+            exporters: [intel_xpu_info, prometheus]
     nodeSelector:
       node.kubernetes.io/gpu: "true"
     prometheus:
