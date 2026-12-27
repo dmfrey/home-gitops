@@ -40,7 +40,7 @@ spec:
             image:
               repository: ghcr.io/netsandbox/request-tracker
               # renovate: datasource=docker depName=ghcr.io/netsandbox/request-tracker
-              tag: 6.0@sha256:7b0f3f7ed5068af1c04cdc033aea713162d793cfe95840b2bd59b20daa960e2d
+              tag: 6.0@sha256:e45095f67b6f10b673251651f3214d88e4a72c71dc7ffe220c1197686c1a59d4
             command:
               - bash
               - -c
@@ -50,7 +50,7 @@ spec:
             image:
               repository: ghcr.io/netsandbox/request-tracker
               # renovate: datasource=docker depName=ghcr.io/netsandbox/request-tracker
-              tag: 6.0@sha256:7b0f3f7ed5068af1c04cdc033aea713162d793cfe95840b2bd59b20daa960e2d
+              tag: 6.0@sha256:e45095f67b6f10b673251651f3214d88e4a72c71dc7ffe220c1197686c1a59d4
             # RT_WEB_PORT is both the port used to build links AND the port the
             # standalone rt-server listens on. Links must be https (443, TLS
             # ends at the gateway) while the pod listens on 80, hence the
