@@ -126,6 +126,10 @@ spec:
           - name: envoy-external
             namespace: network
       outpost:
+        annotations:
+          gatus.home-operations.com/endpoint: |-
+            path: /outpost.goauthentik.io/ping
+            conditions: ["[STATUS] == 204"]
         hostnames:
           - "{{ .Release.Name }}.dmfrey.com"
         parentRefs:
