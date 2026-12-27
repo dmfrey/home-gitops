@@ -19,7 +19,7 @@ spec:
           app:
             image:
               repository: docker.io/dzikoysk/reposilite
-              tag: 3.6.9@sha256:0958404709d1bf0656078b99278e667cb31ef832ea4fba8920a04a2f557d8541
+              tag: 3.6.10@sha256:f57a2257c3457e62e87bf1d043e7e9e5276be07d95c1fcb0d9861872f01c1401
             env:
               TZ: America/New_York
               # Container-aware heap: ~60% of the 768Mi limit, rest for metaspace and the HTTP client.
