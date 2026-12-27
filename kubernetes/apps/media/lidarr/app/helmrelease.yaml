@@ -123,13 +123,13 @@ spec:
           gethomepage.dev/widget.key: "{{ `{{HOMEPAGE_VAR_LIDARR_TOKEN}}` }}"
           gethomepage.dev/pod-selector: app.kubernetes.io/name=lidarr
         parentRefs:
-          - name: envoy-internal
+          - name: envoy-external
             namespace: network
       outpost:
         hostnames:
           - "{{ .Release.Name }}.dmfrey.com"
         parentRefs:
-          - name: envoy-internal
+          - name: envoy-external
             namespace: network
         rules:
           - matches:
