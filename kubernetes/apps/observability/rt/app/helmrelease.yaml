@@ -128,7 +128,7 @@ spec:
             image:
               repository: quay.io/crunchtools/mcp-request-tracker
               # renovate: datasource=docker depName=quay.io/crunchtools/mcp-request-tracker
-              tag: 0.9.0@sha256:42d4261e06940f0f82927446662945fe2d68ed53790786187c76c89fc1a18f31
+              tag: 0.9.0@sha256:f9cbfe714f0526fd5c048dde04ae0d36c61f6b53a4872587fe7afbcf6be98486
             args:
               - --transport
               - streamable-http
