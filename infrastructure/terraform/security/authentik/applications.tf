@@ -12,6 +12,14 @@ locals {
       redirect_uri  = "https://affine.${var.CLUSTER_DOMAIN}/oauth/callback"
       launch_url    = "https://affine.${var.CLUSTER_DOMAIN}/"
     },
+    autobrr = {
+      client_id     = var.AUTOBRR_CLIENT_ID
+      client_secret = var.AUTOBRR_CLIENT_SECRET
+      group         = "downloads"
+      icon_url      = "https://raw.githubusercontent.com/walkxcode/dashboard-icons/main/png/autobrr.png"
+      redirect_uri  = "https://autobrr.${var.CLUSTER_DOMAIN}/api/auth/oidc/callback"
+      launch_url    = "https://autobrr.${var.CLUSTER_DOMAIN}/"
+    },
     envoy = {
       client_id     = var.ENVOY_CLIENT_ID
       client_secret = var.ENVOY_CLIENT_SECRET
