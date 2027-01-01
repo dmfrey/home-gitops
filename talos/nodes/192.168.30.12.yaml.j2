@@ -104,7 +104,7 @@ installer:
   # across 1.14.9 -> 1.15.0. Staged on 1.14.9 first to test the driver change on
   # its own. If NVreg_EnableGpuFirmware=0 is no longer honored by 595 and the
   # boot hangs again, revert this image line to 382808c8...
-  image: factory.talos.dev/installer/4142b6cef3c6e3162133f4624258ad6a55250e8123000eb89371d7da3f373e34:v1.14.9 # eGPU schematic (proprietary driver, -production ext) - see `just talos gen-schematic-id-egpu-proprietary`
+  image: factory.talos.dev/installer/4142b6cef3c6e3162133f4624258ad6a55250e8123000eb89371d7da3f373e34:v1.15.0 # eGPU schematic (proprietary driver, -production ext) - see `just talos gen-schematic-id-egpu-proprietary`
 provisioning:
   diskSelector:
     match: disk.model == "Samsung SSD 870"
