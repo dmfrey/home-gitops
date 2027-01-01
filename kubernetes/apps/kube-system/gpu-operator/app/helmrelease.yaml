@@ -9,7 +9,10 @@ spec:
   chart:
     spec:
       chart: gpu-operator
-      version: v26.3.3
+      # Needs >= 26.7.0 on Talos: older versions mount /etc/containerd/conf.d
+      # into the toolkit pod even in NRI mode, which is read-only here.
+      # 26.7.3 renames the DCGM metrics used by grafanadashboard.yaml.
+      version: v26.7.2
       sourceRef:
         kind: HelmRepository
         name: nvidia
