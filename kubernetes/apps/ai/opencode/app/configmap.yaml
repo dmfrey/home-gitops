@@ -7,7 +7,7 @@ data:
   opencode.json: |
     {
       "$schema": "https://opencode.ai/config.json",
-      "model": "ollama/qwen2.5-coder:7b",
+      "model": "ollama/qwen3:8b",
       "provider": {
         "ollama": {
           "npm": "@ai-sdk/openai-compatible",
@@ -16,20 +16,12 @@ data:
             "baseURL": "http://ollama.ai.svc.cluster.local:11434/v1"
           },
           "models": {
-            "qwen2.5-coder:7b": {
-              "name": "Qwen2.5 Coder 7B"
-            },
-            "qwen3-coder:latest": {
-              "name": "Qwen3 Coder"
-            },
-            "qwen3.6:latest": {
-              "name": "Qwen3.6"
-            },
-            "llama3.3:latest": {
-              "name": "Llama 3.3"
-            },
-            "mistral-small3.2:24b": {
-              "name": "Mistral Small 3.2 24B"
+            "qwen3:8b": {
+              "name": "Qwen3 8B",
+              "limit": {
+                "context": 32768,
+                "output": 8192
+              }
             }
           }
         }

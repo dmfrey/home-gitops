@@ -108,7 +108,10 @@ spec:
               # every note, so it's pinned explicitly here rather than
               # relying on the app's own default ever staying the same.
               SPRING_AI_OLLAMA_BASE_URL: http://ollama.ai.svc.cluster.local:11434
-              SPRING_AI_OLLAMA_CHAT_MODEL: qwen2.5:7b-instruct
+              SPRING_AI_OLLAMA_CHAT_MODEL: qwen3:8b # shared by every Ollama client, change them together
+              # qwen3 thinks before answering unless told not to, and /chat
+              # has a 60s request timeout.
+              SPRING_AI_OLLAMA_CHAT_THINK: "false"
               SPRING_AI_OLLAMA_EMBEDDING_MODEL: nomic-embed-text
               LOGGING_STRUCTURED_FORMAT_CONSOLE: ecs
               SPRING_SECURITY_OAUTH2_RESOURCESERVER_JWT_ISSUER_URI: https://auth.dmfrey.com/application/o/spring-notes/
