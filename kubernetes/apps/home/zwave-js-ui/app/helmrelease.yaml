@@ -28,7 +28,7 @@ spec:
               # behind (confirmed 8.6.0 on ghcr.io vs 11.24.1 on docker.io
               # at the time this was added).
               repository: docker.io/zwavejs/zwave-js-ui
-              tag: 11.28.1@sha256:3cb6d586b87213e376a91705ad0ad1bbf22e30189e2e26c63e3aadfce79b2f5e
+              tag: 11.29.0@sha256:d542105530f3a49e3ae293a85915fcd9f04852e2a15af73c5a2d95c84a25deda
 
             env:
               TZ: "America/New_York"
