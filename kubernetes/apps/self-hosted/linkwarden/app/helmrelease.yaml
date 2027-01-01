@@ -55,7 +55,7 @@ spec:
                     name: linkwarden-cnpg-app
                     key: uri
               NEXT_PUBLIC_OLLAMA_ENDPOINT_URL: http://ollama.ai.svc.cluster.local:11434
-              OLLAMA_MODEL: llama3.2
+              OLLAMA_MODEL: qwen3:8b # shared by every Ollama client, change them together
               NEXT_PUBLIC_EMAIL_PROVIDER: true
               EMAIL_FROM: bookmarks@dmfrey.com
               EMAIL_SERVER: smtp://smtp-relay.kube-system.svc.cluster.local:2525
