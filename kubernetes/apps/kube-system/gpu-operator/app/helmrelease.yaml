@@ -19,17 +19,24 @@ spec:
     # (https://docs.siderolabs.com/kubernetes-guides/advanced-guides/dynamic-resource-allocation,
     # confirmed by a Talos maintainer in siderolabs/talos discussion #13896) -
     # DRA layers on top of GPU Operator, it isn't a standalone replacement.
-    # driver/toolkit/devicePlugin all disabled: Talos provides the driver and
-    # container toolkit itself via system extensions
-    # (nvidia-open-gpu-kernel-modules-production/nvidia-container-toolkit-production
-    # or the proprietary equivalents), and GPU Operator's own driver-install
-    # DaemonSet approach doesn't work on Talos's immutable OS regardless.
+    # driver is disabled: Talos provides it via system extensions, and GPU
+    # Operator's own driver-install DaemonSet doesn't work on Talos's
+    # immutable OS regardless.
+    # 2027-01-01: toolkit enabled for Talos 1.15, whose NVIDIA extension no
+    # longer ships the container toolkit, the "nvidia" containerd runtime or
+    # ext-nvidia-cdi-gen (which also created /dev/nvidia-uvm). Values are from
+    # the siderolabs/extensions release-1.15 nvidia-container-toolkit README;
+    # installDir must be under /var because /usr/local is read-only.
     # devicePlugin is disabled because kube-system/nvidia-gpu-resource-driver
     # (the DRA driver) replaces that role.
     driver:
       enabled: false
     toolkit:
-      enabled: false
+      enabled: true
+      installDir: /var/lib/nvidia
+    cdi:
+      enabled: true
+      nriPluginEnabled: true
     devicePlugin:
       enabled: false
     # kube-system/node-feature-discovery already runs standalone in this
