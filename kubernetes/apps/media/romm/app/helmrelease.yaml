@@ -147,6 +147,7 @@ spec:
           gethomepage.dev/description: Retro Games
           gethomepage.dev/widget.type: romm
           gethomepage.dev/widget.url: http://romm.media.svc.cluster.local:8080
+          gethomepage.dev/widget.key: "{{ `{{HOMEPAGE_VAR_ROMM_TOKEN}}` }}"
         hostnames:
           - "{{ .Release.Name }}.dmfrey.com"
         parentRefs:

@@ -191,6 +191,15 @@ locals {
       icon_url      = "https://raw.githubusercontent.com/walkxcode/dashboard-icons/main/png/homepage.png"
       redirect_uri  = "https://homepage.${var.CLUSTER_DOMAIN}/api/auth/callback/homepage-oidc"
       launch_url    = "https://homepage.${var.CLUSTER_DOMAIN}/"
+    },
+    # Family page: media apps only, open to the Media group.
+    homepage-media = {
+      client_id     = var.HOMEPAGE_MEDIA_CLIENT_ID
+      client_secret = var.HOMEPAGE_MEDIA_CLIENT_SECRET
+      group         = "media"
+      icon_url      = "https://raw.githubusercontent.com/walkxcode/dashboard-icons/main/png/homepage.png"
+      redirect_uri  = "https://media.${var.CLUSTER_DOMAIN}/api/auth/callback/homepage-oidc"
+      launch_url    = "https://media.${var.CLUSTER_DOMAIN}/"
     }
   }
 

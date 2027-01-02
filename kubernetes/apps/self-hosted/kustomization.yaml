@@ -14,6 +14,7 @@ resources:
   - ./freshrss/ks.yaml
   - ./home-projects/ks.yaml
   - ./homepage/ks.yaml
+  - ./homepage-media/ks.yaml
   - ./immich/ks.yaml
   - ./linkwarden/ks.yaml
   - ./omni-tools/ks.yaml
