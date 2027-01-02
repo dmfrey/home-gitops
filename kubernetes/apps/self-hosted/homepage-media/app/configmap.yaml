@@ -1,0 +1,112 @@
+---
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: homepage-media-config
+  labels:
+    app.kubernetes.io/name: homepage-media
+data:
+  bookmarks.yaml: "[]"
+  docker.yaml: ""
+  kubernetes.yaml: |
+    mode: disabled
+  services.yaml: |
+    - Coming Up:
+        - Calendar:
+            widget:
+              type: calendar
+              view: monthly
+              firstDayInWeek: sunday
+              timezone: America/New_York
+              maxEvents: 10
+              # iCal feeds, so Sonarr and Radarr need no tiles of their own.
+              # Homepage fetches them server-side and keeps the URLs private.
+              integrations:
+                - type: ical
+                  name: TV
+                  color: teal
+                  url: "http://sonarr.media.svc.cluster.local:8989/feed/v3/calendar/Sonarr.ics?pastDays=31&futureDays=90&apikey={{HOMEPAGE_VAR_SONARR_TOKEN}}"
+                - type: ical
+                  name: Movies
+                  color: amber
+                  url: "http://radarr.media.svc.cluster.local:7878/feed/v3/calendar/Radarr.ics?pastDays=31&futureDays=90&apikey={{HOMEPAGE_VAR_RADARR_TOKEN}}"
+                - type: ical
+                  name: Albums
+                  color: green
+                  url: "http://lidarr.media.svc.cluster.local:8686/feed/v1/calendar/Lidarr.ics?pastDays=31&futureDays=90&apikey={{HOMEPAGE_VAR_LIDARR_TOKEN}}"
+    - Watch:
+        - Jellyfin:
+            href: https://jellyfin.dmfrey.com
+            icon: jellyfin.png
+            description: Movies and TV
+            widget:
+              type: jellyfin
+              url: http://jellyfin.media.svc.cluster.local:8096
+              key: "{{HOMEPAGE_VAR_JELLYFIN_TOKEN}}"
+              enableBlocks: true
+              fields: ["movies", "series", "episodes"]
+              # Now Playing shows everyone's sessions, with pause buttons.
+              enableNowPlaying: false
+              enableMediaControl: false
+        - Seerr:
+            href: https://request.dmfrey.com
+            icon: seerr.png
+            description: Request movies and TV
+            widget:
+              type: seerr
+              url: http://seerr.media.svc.cluster.local:5055
+              key: "{{HOMEPAGE_VAR_SEERR_TOKEN}}"
+    - Listen:
+        - Music Assistant:
+            href: https://music.dmfrey.com
+            icon: music-assistant.png
+            description: Play music around the house
+        - PinePods:
+            href: https://podcasts.dmfrey.com
+            icon: pinepods.png
+            description: Podcasts
+        - Lidarr:
+            href: https://lidarr.dmfrey.com
+            icon: lidarr.png
+            description: Add music
+            widget:
+              type: lidarr
+              url: http://lidarr.media.svc.cluster.local:8686
+              key: "{{HOMEPAGE_VAR_LIDARR_TOKEN}}"
+    - Play:
+        - RomM:
+            href: https://romm.dmfrey.com
+            icon: romm.png
+            description: Retro games
+            widget:
+              type: romm
+              url: http://romm.media.svc.cluster.local:8080
+              key: "{{HOMEPAGE_VAR_ROMM_TOKEN}}"
+              fields: ["platforms", "totalRoms", "saves", "states"]
+  settings.yaml: |
+    title: Family Media
+    favicon: https://raw.githubusercontent.com/walkxcode/dashboard-icons/main/png/jellyfin.png
+    theme: dark
+    color: slate
+    headerStyle: clean
+    disableIndexing: true
+    disableUpdateCheck: true
+    hideVersion: true
+    layout:
+      - Coming Up:
+          icon: mdi-calendar
+      - Watch:
+          icon: mdi-play-circle
+      - Listen:
+          icon: mdi-music
+      - Play:
+          icon: mdi-gamepad-variant
+  widgets.yaml: |
+    - greeting:
+        text_size: xl
+        text: Family Media
+    - datetime:
+        text_size: l
+        format:
+          timeStyle: short
+          dateStyle: medium
